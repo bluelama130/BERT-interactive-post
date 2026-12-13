@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="835" viewBox="0 0 1320 835">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#edf6ff" />
+      <stop offset="1" stop-color="#cee4f7" />
+    </linearGradient>
+    <marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+      <path d="M0 0L6 3L0 6" fill="#46484A" />
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1318" height="833" rx="4" fill="white" stroke="#46484A" />
+  <rect x="1" y="1" width="1318" height="43" rx="4" fill="#465A70" stroke="#46484A" />
+  <text x="18" y="31" fill="white" font-family="Arial, sans-serif" font-weight="bold" font-size="24">Fig. 7. Encoder block (12 heads, 64 features per head)</text>
+  <rect x="15" y="60" width="1290" height="462" rx="4" fill="white" stroke="#46484A" stroke-dasharray="7 4" />
+  <text x="164" y="89" font-family="Arial, sans-serif" font-size="21" font-weight="bold" text-anchor="middle">Multi-head self-attention</text>
+  <rect x="65" y="259" width="17.6" height="51" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <polyline points="66,276 81.6,276" fill="none" stroke="#46484A" stroke-width="1.6" />
+  <circle cx="73.8" cy="289" r="1.2" />
+  <circle cx="73.8" cy="294" r="1.2" />
+  <circle cx="73.8" cy="299" r="1.2" />
+  <rect x="97" y="259" width="17.6" height="51" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <polyline points="98,276 113.6,276" fill="none" stroke="#46484A" stroke-width="1.6" />
+  <circle cx="105.8" cy="289" r="1.2" />
+  <circle cx="105.8" cy="294" r="1.2" />
+  <circle cx="105.8" cy="299" r="1.2" />
+  <rect x="129" y="259" width="17.6" height="51" rx="4" fill="#DDCBA9" stroke="#46484A" />
+  <polyline points="130,276 145.6,276" fill="none" stroke="#46484A" stroke-width="1.6" />
+  <circle cx="137.8" cy="289" r="1.2" />
+  <circle cx="137.8" cy="294" r="1.2" />
+  <circle cx="137.8" cy="299" r="1.2" />
+  <text x="169.8" y="292" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">…</text>
+  <rect x="193" y="259" width="17.6" height="51" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <polyline points="194,276 209.6,276" fill="none" stroke="#46484A" stroke-width="1.6" />
+  <circle cx="201.8" cy="289" r="1.2" />
+  <circle cx="201.8" cy="294" r="1.2" />
+  <circle cx="201.8" cy="299" r="1.2" />
+  <polyline points="62,259 56,259 56,310 62,310" fill="none" stroke="#46484A" stroke-width="1.6" />
+  <text x="36" y="290" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle">768</text>
+  <text x="135" y="242" font-family="Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="middle">Input H</text>
+  <polyline points="216,285 228,285 228,156 245,156" fill="none" stroke="#46484A" stroke-width="1.6" marker-end="url(#a)" />
+  <rect x="248" y="131" width="135" height="50" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <text x="315.5" y="152" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">Project Q</text>
+  <text x="315.5" y="171" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle">64 × 768 + bias</text>
+  <polyline points="383,156 402,156" fill="none" stroke="#46484A" stroke-width="1.6" marker-end="url(#a)" />
+  <rect x="447" y="131" width="15.400000000000002" height="51" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <polyline points="448,148 461.4,148" fill="none" stroke="#46484A" stroke-width="1.6" />
+  <circle cx="454.7" cy="161" r="1.2" />
+  <circle cx="454.7" cy="166" r="1.2" />
+  <circle cx="454.7" cy="171" r="1.2" />
+  <rect x="475" y="131" width="15.400000000000002" height="51" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <polyline points="476,148 489.4,148" fill="none" stroke="#46484A" stroke-width="1.6" />
+  <circle cx="482.7" cy="161" r="1.2" />
+  <circle cx="482.7" cy="166" r="1.2" />
+  <circle cx="482.7" cy="171" r="1.2" />
+  <rect x="503" y="131" width="15.400000000000002" height="51" rx="4" fill="#DDCBA9" stroke="#46484A" />
+  <polyline points="504,148 517.4,148" fill="none" stroke="#46484A" stroke-width="1.6" />
+  <circle cx="510.7" cy="161" r="1.2" />
+  <circle cx="510.7" cy="166" r="1.2" />
+  <circle cx="510.7" cy="171" r="1.2" />
+  <text x="538.7" y="164" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">…</text>
+  <rect x="559" y="131" width="15.400000000000002" height="51" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <polyline points="560,148 573.4,148" fill="none" stroke="#46484A" stroke-width="1.6" />
+  <circle cx="566.7" cy="161" r="1.2" />
+  <circle cx="566.7" cy="166" r="1.2" />
+  <circle cx="566.7" cy="171" r="1.2" />
+  <polyline points="444,131 438,131 438,182 444,182" fill="none" stroke="#46484A" stroke-width="1.6" />
+  <text x="418" y="162" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle">64</text>
+  <text x="512" y="122" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">Q   (64 × N)</text>
+  <polyline points="216,285 228,285 228,267 245,267" fill="none" stroke="#46484A" stroke-width="1.6" marker-end="url(#a)" />
+  <rect x="248" y="242" width="135" height="50" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <text x="315.5" y="263" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">Project K</text>
+  <text x="315.5" y="282" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle">64 × 768 + bias</text>
+  <polyline points="383,267 402,267" fill="none" stroke="#46484A" stroke-width="1.6" marker-end="url(#a)" />
+  <rect x="447" y="242" width="15.400000000000002" height="51" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <polyline points="448,259 461.4,259" fill="none" stroke="#46484A" stroke-width="1.6" />
+  <circle cx="454.7" cy="272" r="1.2" />
+  <circle cx="454.7" cy="277" r="1.2" />
+  <circle cx="454.7" cy="282" r="1.2" />
+  <rect x="475" y="242" width="15.400000000000002" height="51" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <polyline points="476,259 489.4,259" fill="none" stroke="#46484A" stroke-width="1.6" />
+  <circle cx="482.7" cy="272" r="1.2" />
+  <circle cx="482.7" cy="277" r="1.2" />
+  <circle cx="482.7" cy="282" r="1.2" />
+  <rect x="503" y="242" width="15.400000000000002" height="51" rx="4" fill="#DDCBA9" stroke="#46484A" />
+  <polyline points="504,259 517.4,259" fill="none" stroke="#46484A" stroke-width="1.6" />
+  <circle cx="510.7" cy="272" r="1.2" />
+  <circle cx="510.7" cy="277" r="1.2" />
+  <circle cx="510.7" cy="282" r="1.2" />
+  <text x="538.7" y="275" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">…</text>
+  <rect x="559" y="242" width="15.400000000000002" height="51" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <polyline points="560,259 573.4,259" fill="none" stroke="#46484A" stroke-width="1.6" />
+  <circle cx="566.7" cy="272" r="1.2" />
+  <circle cx="566.7" cy="277" r="1.2" />
+  <circle cx="566.7" cy="282" r="1.2" />
+  <polyline points="444,242 438,242 438,293 444,293" fill="none" stroke="#46484A" stroke-width="1.6" />
+  <text x="418" y="273" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle">64</text>
+  <text x="512" y="233" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">K   (64 × N)</text>
+  <polyline points="216,285 228,285 228,378 245,378" fill="none" stroke="#46484A" stroke-width="1.6" marker-end="url(#a)" />
+  <rect x="248" y="353" width="135" height="50" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <text x="315.5" y="374" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">Project V</text>
+  <text x="315.5" y="393" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle">64 × 768 + bias</text>
+  <polyline points="383,378 402,378" fill="none" stroke="#46484A" stroke-width="1.6" marker-end="url(#a)" />
+  <rect x="447" y="353" width="15.400000000000002" height="51" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <polyline points="448,370 461.4,370" fill="none" stroke="#46484A" stroke-width="1.6" />
+  <circle cx="454.7" cy="383" r="1.2" />
+  <circle cx="454.7" cy="388" r="1.2" />
+  <circle cx="454.7" cy="393" r="1.2" />
+  <rect x="475" y="353" width="15.400000000000002" height="51" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <polyline points="476,370 489.4,370" fill="none" stroke="#46484A" stroke-width="1.6" />
+  <circle cx="482.7" cy="383" r="1.2" />
+  <circle cx="482.7" cy="388" r="1.2" />
+  <circle cx="482.7" cy="393" r="1.2" />
+  <rect x="503" y="353" width="15.400000000000002" height="51" rx="4" fill="#DDCBA9" stroke="#46484A" />
+  <polyline points="504,370 517.4,370" fill="none" stroke="#46484A" stroke-width="1.6" />
+  <circle cx="510.7" cy="383" r="1.2" />
+  <circle cx="510.7" cy="388" r="1.2" />
+  <circle cx="510.7" cy="393" r="1.2" />
+  <text x="538.7" y="386" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">…</text>
+  <rect x="559" y="353" width="15.400000000000002" height="51" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <polyline points="560,370 573.4,370" fill="none" stroke="#46484A" stroke-width="1.6" />
+  <circle cx="566.7" cy="383" r="1.2" />
+  <circle cx="566.7" cy="388" r="1.2" />
+  <circle cx="566.7" cy="393" r="1.2" />
+  <polyline points="444,353 438,353 438,404 444,404" fill="none" stroke="#46484A" stroke-width="1.6" />
+  <text x="418" y="384" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle">64</text>
+  <text x="512" y="344" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">V   (64 × N)</text>
+  <polyline points="580,157 600,157 600,209 630,209" fill="none" stroke="#46484A" stroke-width="1.6" marker-end="url(#a)" />
+  <polyline points="580,268 600,268 600,209 630,209" fill="none" stroke="#46484A" stroke-width="1.6" marker-end="url(#a)" />
+  <rect x="633" y="184" width="142" height="50" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <text x="704" y="205" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="start">
+    <tspan x="668" y="205">Q</tspan>
+    <tspan x="682" y="199" font-size="10">T</tspan>
+    <tspan x="691" y="205">K / √64</tspan>
+  </text>
+  <text x="704" y="224" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle">N × N scores</text>
+  <polyline points="775,209 801,209" fill="none" stroke="#46484A" stroke-width="1.6" marker-end="url(#a)" />
+  <text x="867" y="146" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle">key columns</text>
+  <rect x="813" y="161" width="23" height="23" rx="4" fill="#F2F5F7" stroke="#46484A" />
+  <rect x="837" y="161" width="23" height="23" rx="4" fill="#F2F5F7" stroke="#46484A" />
+  <rect x="861" y="161" width="23" height="23" rx="4" fill="#F2F5F7" stroke="#46484A" />
+  <rect x="885" y="161" width="23" height="23" rx="4" fill="#F2F5F7" stroke="#46484A" />
+  <rect x="813" y="185" width="23" height="23" rx="4" fill="#F2F5F7" stroke="#46484A" />
+  <rect x="837" y="185" width="23" height="23" rx="4" fill="#F2F5F7" stroke="#46484A" />
+  <rect x="861" y="185" width="23" height="23" rx="4" fill="#F2F5F7" stroke="#46484A" />
+  <rect x="885" y="185" width="23" height="23" rx="4" fill="#F2F5F7" stroke="#46484A" />
+  <rect x="813" y="209" width="23" height="23" rx="4" fill="#CFDAE4" stroke="#46484A" />
+  <rect x="837" y="209" width="23" height="23" rx="4" fill="#CFDAE4" stroke="#46484A" />
+  <rect x="861" y="209" width="23" height="23" rx="4" fill="#879AAD" stroke="#46484A" />
+  <rect x="885" y="209" width="23" height="23" rx="4" fill="#CFDAE4" stroke="#46484A" />
+  <rect x="813" y="233" width="23" height="23" rx="4" fill="#F2F5F7" stroke="#46484A" />
+  <rect x="837" y="233" width="23" height="23" rx="4" fill="#F2F5F7" stroke="#46484A" />
+  <rect x="861" y="233" width="23" height="23" rx="4" fill="#F2F5F7" stroke="#46484A" />
+  <rect x="885" y="233" width="23" height="23" rx="4" fill="#F2F5F7" stroke="#46484A" />
+  <text x="861" y="278" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle">query rows</text>
+  <polyline points="911,209 930,209" fill="none" stroke="#46484A" stroke-width="1.6" marker-end="url(#a)" />
+  <rect x="933" y="184" width="137" height="50" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <text x="1001.5" y="205" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">Softmax</text>
+  <text x="1001.5" y="224" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle">over keys</text>
+  <polyline points="1070,209 1088,209" fill="none" stroke="#46484A" stroke-width="1.6" marker-end="url(#a)" />
+  <rect x="1091" y="184" width="176" height="50" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <text x="1179" y="205" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">Attention dropout</text>
+  <text x="1179" y="224" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle">weights A: N × N</text>
+  <polyline points="1179,234 1179,325 646,325 646,350" fill="none" stroke="#46484A" stroke-width="1.6" marker-end="url(#a)" />
+  <polyline points="580,379 609,379" fill="none" stroke="#46484A" stroke-width="1.6" marker-end="url(#a)" />
+  <rect x="612" y="353" width="117" height="50" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <text x="670.5" y="374" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">Mix values</text>
+  <text x="670.5" y="393" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle">V A<tspan dy="-5" font-size="10">T</tspan><tspan dy="5"></tspan></text>
+  <polyline points="729,379 750,379" fill="none" stroke="#46484A" stroke-width="1.6" marker-end="url(#a)" />
+  <rect x="753" y="353" width="116" height="50" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <text x="811" y="374" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">Concat</text>
+  <text x="811" y="393" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle">12 heads</text>
+  <polyline points="869,379 886,379" fill="none" stroke="#46484A" stroke-width="1.6" marker-end="url(#a)" />
+  <rect x="889" y="353" width="146" height="50" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <text x="962" y="374" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">Fully connected</text>
+  <text x="962" y="393" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle">768 → 768, then dropout</text>
+  <polyline points="1035,379 1056,379" fill="none" stroke="#46484A" stroke-width="1.6" marker-end="url(#a)" />
+  <circle cx="1073" cy="380" r="15" fill="white" stroke="#46484A" stroke-width="1.7" />
+  <path d="M1066 380 h14 M1073 373 v14" stroke="#46484A" stroke-width="1.9" />
+  <polyline points="78,311 78,464 1073,464 1073,398" fill="none" stroke="#46484A" stroke-width="1.6" marker-end="url(#a)" />
+  <polyline points="1090,379 1113,379" fill="none" stroke="#46484A" stroke-width="1.6" marker-end="url(#a)" />
+  <rect x="1116" y="353" width="151" height="50" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <text x="1191.5" y="374" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">LayerNorm</text>
+  <text x="1191.5" y="393" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle">output U</text>
+  <rect x="15" y="578" width="1290" height="201" rx="4" fill="white" stroke="#46484A" stroke-dasharray="7 4" />
+  <text x="125" y="610" font-family="Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="middle">Position-wise MLP</text>
+  <polyline points="1190,403 1190,550 49,550 49,676 79,676" fill="none" stroke="#46484A" stroke-width="1.6" marker-end="url(#a)" />
+  <rect x="125" y="650" width="17.6" height="51" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <polyline points="126,667 141.6,667" fill="none" stroke="#46484A" stroke-width="1.6" />
+  <circle cx="133.8" cy="680" r="1.2" />
+  <circle cx="133.8" cy="685" r="1.2" />
+  <circle cx="133.8" cy="690" r="1.2" />
+  <rect x="157" y="650" width="17.6" height="51" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <polyline points="158,667 173.6,667" fill="none" stroke="#46484A" stroke-width="1.6" />
+  <circle cx="165.8" cy="680" r="1.2" />
+  <circle cx="165.8" cy="685" r="1.2" />
+  <circle cx="165.8" cy="690" r="1.2" />
+  <rect x="189" y="650" width="17.6" height="51" rx="4" fill="#DDCBA9" stroke="#46484A" />
+  <polyline points="190,667 205.6,667" fill="none" stroke="#46484A" stroke-width="1.6" />
+  <circle cx="197.8" cy="680" r="1.2" />
+  <circle cx="197.8" cy="685" r="1.2" />
+  <circle cx="197.8" cy="690" r="1.2" />
+  <text x="229.8" y="683" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">…</text>
+  <rect x="253" y="650" width="17.6" height="51" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <polyline points="254,667 269.6,667" fill="none" stroke="#46484A" stroke-width="1.6" />
+  <circle cx="261.8" cy="680" r="1.2" />
+  <circle cx="261.8" cy="685" r="1.2" />
+  <circle cx="261.8" cy="690" r="1.2" />
+  <polyline points="122,650 116,650 116,701 122,701" fill="none" stroke="#46484A" stroke-width="1.6" />
+  <text x="96" y="681" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle">768</text>
+  <text x="197" y="638" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">U</text>
+  <polyline points="277,676 305,676" fill="none" stroke="#46484A" stroke-width="1.6" marker-end="url(#a)" />
+  <rect x="308" y="651" width="161" height="50" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <text x="388.5" y="672" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">Fully connected</text>
+  <text x="388.5" y="691" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle">768 → 3,072</text>
+  <polyline points="469,676 497,676" fill="none" stroke="#46484A" stroke-width="1.6" marker-end="url(#a)" />
+  <rect x="502" y="651" width="130" height="50" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <text x="567" y="672" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">GELU</text>
+  <text x="567" y="691" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle">3,072 features</text>
+  <polyline points="632,676 660,676" fill="none" stroke="#46484A" stroke-width="1.6" marker-end="url(#a)" />
+  <rect x="664" y="651" width="150" height="50" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <text x="739" y="672" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">Fully connected</text>
+  <text x="739" y="691" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle">3,072 → 768</text>
+  <polyline points="814,676 842,676" fill="none" stroke="#46484A" stroke-width="1.6" marker-end="url(#a)" />
+  <rect x="851" y="651" width="125" height="50" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <text x="913.5" y="672" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">Dropout</text>
+  <text x="913.5" y="691" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle">768 features</text>
+  <polyline points="976,676 1004,676" fill="none" stroke="#46484A" stroke-width="1.6" marker-end="url(#a)" />
+  <circle cx="1023" cy="677" r="15" fill="white" stroke="#46484A" stroke-width="1.7" />
+  <path d="M1016 677 h14 M1023 670 v14" stroke="#46484A" stroke-width="1.9" />
+  <polyline points="139,702 139,744 1023,744 1023,696" fill="none" stroke="#46484A" stroke-width="1.6" marker-end="url(#a)" />
+  <polyline points="1040,676 1080,676" fill="none" stroke="#46484A" stroke-width="1.6" marker-end="url(#a)" />
+  <rect x="1083" y="651" width="183" height="50" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <text x="1174.5" y="672" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">LayerNorm</text>
+  <text x="1174.5" y="691" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle">block output</text>
+  <text x="660" y="811" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">Token columns in the drawing: Q, K, V are 64 × N per head. In code: batch × 12 × N × 64, with scores query @ key.transpose(−1, −2).</text>
+</svg>

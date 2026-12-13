@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="315" viewBox="0 0 1100 315">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#edf6ff" />
+      <stop offset="1" stop-color="#cee4f7" />
+    </linearGradient>
+    <marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+      <path d="M0 0L6 3L0 6" fill="#46484A" />
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1098" height="313" rx="4" fill="white" stroke="#46484A" />
+  <rect x="1" y="1" width="1098" height="43" rx="4" fill="#465A70" stroke="#46484A" />
+  <text x="18" y="31" fill="white" font-family="Arial, sans-serif" font-weight="bold" font-size="24">Fig. 14. Next sentence prediction</text>
+  <text x="188" y="84" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle">Final encoder output H12</text>
+  <text x="91.2" y="119" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle">[CLS]</text>
+  <rect x="78" y="127" width="26.400000000000002" height="51" rx="4" fill="#DDCBA9" stroke="#46484A" />
+  <polyline points="79,144 103.4,144" fill="none" stroke="#46484A" stroke-width="1.6" />
+  <circle cx="91.2" cy="157" r="1.2" />
+  <circle cx="91.2" cy="162" r="1.2" />
+  <circle cx="91.2" cy="167" r="1.2" />
+  <text x="139.2" y="119" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle">birds</text>
+  <rect x="126" y="127" width="26.400000000000002" height="51" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <polyline points="127,144 151.4,144" fill="none" stroke="#46484A" stroke-width="1.6" />
+  <circle cx="139.2" cy="157" r="1.2" />
+  <circle cx="139.2" cy="162" r="1.2" />
+  <circle cx="139.2" cy="167" r="1.2" />
+  <text x="187.2" y="119" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle">[MASK]</text>
+  <rect x="174" y="127" width="26.400000000000002" height="51" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <polyline points="175,144 199.4,144" fill="none" stroke="#46484A" stroke-width="1.6" />
+  <circle cx="187.2" cy="157" r="1.2" />
+  <circle cx="187.2" cy="162" r="1.2" />
+  <circle cx="187.2" cy="167" r="1.2" />
+  <text x="235.2" y="119" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle">…</text>
+  <text x="235.2" y="160" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">…</text>
+  <text x="283.2" y="119" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle">[SEP]</text>
+  <rect x="270" y="127" width="26.400000000000002" height="51" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <polyline points="271,144 295.4,144" fill="none" stroke="#46484A" stroke-width="1.6" />
+  <circle cx="283.2" cy="157" r="1.2" />
+  <circle cx="283.2" cy="162" r="1.2" />
+  <circle cx="283.2" cy="167" r="1.2" />
+  <polyline points="75,127 69,127 69,178 75,178" fill="none" stroke="#46484A" stroke-width="1.6" />
+  <text x="49" y="158" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle">768</text>
+  <polyline points="91,179 91,206 321,206 321,151 340,151" fill="none" stroke="#46484A" stroke-width="1.6" marker-end="url(#a)" />
+  <rect x="343" y="126" width="153" height="50" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <text x="419.5" y="147" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">Fully connected</text>
+  <text x="419.5" y="166" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle">Pooler (768 → 768)</text>
+  <polyline points="496,151 518,151" fill="none" stroke="#46484A" stroke-width="1.6" marker-end="url(#a)" />
+  <rect x="521" y="126" width="119" height="50" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <text x="580.5" y="147" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">tanh</text>
+  <text x="580.5" y="166" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle">768 features</text>
+  <polyline points="640,151 667,151" fill="none" stroke="#46484A" stroke-width="1.6" marker-end="url(#a)" />
+  <rect x="670" y="126" width="174" height="50" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <text x="757" y="147" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">Fully connected</text>
+  <text x="757" y="166" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle">768 → 2 logits</text>
+  <polyline points="844,151 873,151" fill="none" stroke="#46484A" stroke-width="1.6" marker-end="url(#a)" />
+  <rect x="876" y="126" width="199" height="50" rx="4" fill="#E3EAF0" stroke="#46484A" />
+  <text x="975.5" y="147" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">Softmax</text>
+  <text x="975.5" y="166" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle">IsNext / NotNext</text>
+  <text x="550" y="251" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">The first column is the [CLS] state. Only this final 768-component vector enters the NSP pooler.</text>
+  <text x="550" y="282" font-family="Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="middle">A sentence pair is encoded as [CLS] A [SEP] B [SEP]; N counts positions across the entire input.</text>
+</svg>

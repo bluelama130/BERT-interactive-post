@@ -1,0 +1,308 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How does pretrained BERT process text?</title><link rel="stylesheet" href="assets/site.css"><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]}}</script><script defer src="assets/mathjax.js"></script><script defer src="assets/plotly.min.js"></script><script type="module" src="assets/site.js"></script></head><body><header class="masthead"><div>Deep Learning Project <span>Transformers</span></div></header><main><div class='prose' id='section-0'><h1 id="how-does-pretrained-bert-process-text">How does pretrained BERT process text?</h1><div class="byline">Yong-Woo Ahn</div>
+<p>How does pretrained BERT turn tokens into predictions? We follow a WordPiece token from its embedding through 12 encoder blocks, then examine how BERT predicts a masked word or judges whether one sentence follows another.</p><details class='toc' open><summary>Contents</summary><ul><li class="level2"><a href="#how-is-each-token-embedded">1. How is each token embedded?</a></li><li class="level3"><a href="#pca-variance-and-svd-energy">PCA variance and SVD energy</a></li><li class="level3"><a href="#which-tokens-lie-at-the-extremes">Which tokens lie at the extremes?</a></li><li class="level2"><a href="#encoder-layer">2. Encoder Layer</a></li><li class="level3"><a href="#which-tokens-does-a-head-read">Which tokens does a head read?</a></li><li class="level2"><a href="#masked-language-modeling">3. Masked language modeling</a></li><li class="level3"><a href="#mlp-attention">Does the MLP counteract self-attention?</a></li><li class="level2"><a href="#nsp-head">4. NSP head</a></li><li class="level3"><a href="#nsp-preference">Where does BERT’s preference for a continuation emerge?</a></li></ul></details>
+</div>
+<div class='prose' id='section-1'><p><img src="assets/overview.slate.svg" alt="Figure 1. One encoder supplies both pretraining heads." /></p>
+<p><strong>Figure 1. Overall structure of BERT.</strong> Here, N is the number of input tokens.</p>
+</div>
+<div class='prose' id='section-3'><h2 id="how-is-each-token-embedded">1. How is each token embedded?</h2>
+<p>For token ID $i$, the embedding lookup selects row $i$ of the learned weight matrix. In our column convention, $E$ is its transpose and $Ee_i$ selects the same vector using a one-hot column.. The encoder also receives position and sentence-segment information.</p>
+</div>
+<div class='prose' id='section-4'><p><img src="assets/embedding.slate.svg" alt="Figure 2. The input to encoder block 1." /></p>
+<p><strong>Figure 2. Input to the first encoder block.</strong> Each token combines a WordPiece, position, and segment embedding into a 768-dimensional vector.</p>
+</div>
+<div class='prose' id='section-5'><details>
+<summary>Show code · BertEmbeddings</summary>
+<pre><code>class BertEmbeddings(nn.Module):
+    def __init__(self, config):
+        super().__init__()
+        self.word_embeddings = nn.Embedding(
+            config.vocab_size, config.hidden_size, padding_idx=config.pad_token_id)
+        self.position_embeddings = nn.Embedding(
+            config.max_position_embeddings, config.hidden_size)
+        self.token_type_embeddings = nn.Embedding(
+            config.type_vocab_size, config.hidden_size)
+        self.LayerNorm = nn.LayerNorm(config.hidden_size, eps=config.layer_norm_eps)
+        self.dropout = nn.Dropout(config.hidden_dropout_prob)
+
+    def forward(self, input_ids, token_type_ids, position_ids):
+        words = self.word_embeddings(input_ids)
+        positions = self.position_embeddings(position_ids)
+        segments = self.token_type_embeddings(token_type_ids)
+        return self.dropout(self.LayerNorm(words + segments + positions))</code></pre>
+<p>The excerpt takes explicit token, segment, and position IDs. Simplified from the <a href="https://github.com/huggingface/transformers/blob/main/src/transformers/models/bert/modeling_bert.py">Hugging Face BERT implementation</a>. Dropout is inactive during evaluation.</p>
+</details>
+</div>
+<div class='prose' id='section-6'><p>Enter a sentence and press Enter to view its WordPieces and embedding heatmap. Select a token below the heatmap to inspect its coordinates.</p>
+</div>
+<section class='experiment' id='x7' aria-label='Interactive report figure'></section>
+<div class='prose' id='section-8'><h3 id="pca-variance-and-svd-energy">PCA variance and SVD energy</h3>
+<p>We analyze the embedding matrix by applying PCA and SVD.
+Let $n_{\mathrm{vocab}}=30{,}522$ be the vocabulary size and $\mu$ the mean embedding over its entries. Let $E_c=E-\mu\mathbf1^\top$. PCA diagonalizes $E_cE_c^\top/(n_{\mathrm{vocab}}-1)=P\Lambda P^\top$; the variance share is $\lambda_j/\sum_k\lambda_k$. SVD writes $E=U\Sigma V^\top$; the energy share is $\sigma_j^2/\sum_k\sigma_k^2$. In Figure 4, PCA 1 explains <strong>4.34%</strong> of centered variance, whereas SVD 1 retains <strong>46.19%</strong> of uncentered energy.</p>
+<p><strong>Figure 4. Full spectra and cumulative shares. Table 3. Leading spectral values.</strong></p>
+</div>
+<section class='experiment' id='x9' aria-label='Interactive report figure'></section>
+<div class='prose' id='section-10'><p>Table 4 follows global spectral order. Table 5 ranks directions by absolute coordinate and reports signed scores. Each panel in Figure 5 shows the selected token in its three strongest directions for that basis. Axes $v_i$ are right singular vectors (domain), $u_i$ are left singular vectors (range), and $p_i$ are centered PCA directions.</p>
+</div>
+<section class='experiment' id='x11' aria-label='Interactive report figure'></section>
+<div class='prose' id='section-12'><p>It turns out that both SVD and PCA share similar features, as described in the following figure.</p>
+</div>
+<div class='prose' id='section-13'><p><strong>Figure 6. Absolute cosine between the leading embedding directions.</strong> PCA 1 aligns most closely with SVD 2 (0.754), and PCA 2 with SVD 1 (0.714). At rank 5 the absolute cosine reaches 0.997.</p>
+</div>
+<section class='experiment' id='x14' aria-label='Interactive report figure'></section>
+<div class='prose' id='section-15'><h3 id="which-tokens-lie-at-the-extremes">Which tokens lie at the extremes?</h3>
+<p><strong>Table 6</strong> ranks tokens along the selected direction. For token $i$, the one-hot score is $v_j^\top e_i=V_{ij}$, while the embedding projection is $u_j^\top Ee_i=\sigma_j V_{ij}$. The rankings agree. In PCA mode the score is $p_j^\top(Ee_i-\mu)$.</p>
+</div>
+<section class='experiment' id='x16' aria-label='Interactive report figure'></section>
+<div class='prose' id='section-17'><p><strong>Table 7. Extreme tokens by direction.</strong> PCA is on the left and SVD on the right. Rows per table sets the number of directions shown for each method.</p>
+</div>
+<section class='experiment' id='x18' aria-label='Interactive report figure'></section>
+<div class='prose' id='section-19'><p>Here's supposed linguistic feature that the extreme tokens seem to share</p>
+</div>
+<div class='prose' id='section-20'><p><strong>Table 8. Patterns among extreme PCA scores.</strong> Examples come from the eight lowest and eight highest tokens per direction with All tokens selected in Table 7.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">PCA rank</th>
+<th>Low-score pattern and examples</th>
+<th>High-score pattern and examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Function words and punctuation<br><code>and</code>, <code>in</code>, <code>a</code>, <code>,</code></td>
+<td>WordPiece continuations throughout<br><code>##nivorous</code>, <code>##gingly</code>, <code>##icative</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Special tokens at the lowest three ranks<br><code>[CLS]</code>, <code>[SEP]</code>, <code>[MASK]</code></td>
+<td>Three-digit numbers throughout<br><code>670</code>, <code>840</code>, <code>690</code>, <code>930</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Mostly continuation pieces<br><code>##ieu</code>, <code>##egan</code>, <code>##ivar</code></td>
+<td>Several verbs and ordinals<br><code>traversed</code>, <code>mobilized</code>, <code>44th</code>, <code>45th</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Mixed words and continuation pieces<br><code>idle</code>, <code>merry</code>, <code>##uded</code></td>
+<td>Six of eight tokens are small integers<br><code>5</code>, <code>9</code>, <code>1</code>, <code>6</code>, <code>25</code>, <code>4</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Names, titles, and concepts<br><code>picasso</code>, <code>godzilla</code>, <code>titanic</code>, <code>relativity</code></td>
+<td>Ending-like continuation pieces<br><code>##dating</code>, <code>##tting</code>, <code>##ifying</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Continuation pieces resembling word endings<br><code>##ncies</code>, <code>##nary</code>, <code>##encies</code></td>
+<td>Informal vocabulary<br><code>freaking</code>, <code>crap</code>, <code>butt</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>Fragments found in technical terms<br><code>##metric</code>, <code>##iology</code>, <code>##imeter</code></td>
+<td>Short standalone forms<br><code>ud</code>, <code>aye</code>, <code>ter</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Mostly continuation pieces, with a few whole words<br><code>##uous</code>, <code>##ence</code>, <code>treasures</code></td>
+<td>A mixture of names and verbs<br><code>pavel</code>, <code>tagged</code>, <code>coached</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>Older word forms among mixed tokens<br><code>thou</code>, <code>draught</code></td>
+<td>Several abstract terms<br><code>infinity</code>, <code>activation</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>Some religious vocabulary<br><code>gods</code>, <code>monks</code></td>
+<td>Fragments that can end compound words<br><code>##neck</code>, <code>##dock</code>, <code>##tail</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>Fantasy and technical vocabulary<br><code>mage</code>, <code>rune</code>, <code>node</code>, <code>portal</code></td>
+<td>Several plural nouns<br><code>presidents</code>, <code>parks</code>, <code>attorneys</code>, <code>cars</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>Mixed standalone words and fragments<br><code>eyebrow</code>, <code>opt</code>, <code>##nce</code></td>
+<td>Setting and activity words among fragments<br><code>caves</code>, <code>battles</code>, <code>hunting</code>, <code>##kal</code>, <code>##bal</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td>Metal and armor vocabulary<br><code>iron</code>, <code>armed</code>, <code>armor</code></td>
+<td>Several fragments containing the letters ya<br><code>##yya</code>, <code>##yala</code>, <code>##haya</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td>Mixed vocabulary, including a chat-related pair<br><code>chat</code>, <code>chatting</code>, <code>astro</code></td>
+<td>Seven of eight tokens concern blame, liability, or legal judgment<br><code>guilty</code>, <code>liability</code>, <code>blame</code>, <code>defense</code>, <code>defendant</code>, <code>condemned</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td>Mixed vocabulary, including materials and objects<br><code>armor</code>, <code>obsidian</code>, <code>rearview</code></td>
+<td>British spellings and spelling fragments<br><code>offence</code>, <code>offences</code>, <code>##ise</code>, <code>##ised</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td>Suspicion and error vocabulary<br><code>suspicions</code>, <code>errors</code>, <code>suspicion</code></td>
+<td>Several words associated with ceremony<br><code>anthem</code>, <code>honored</code>, <code>vow</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td>Anatomy and chemistry vocabulary<br><code>autopsy</code>, <code>organ</code>, <code>chemist</code>, <code>acid</code></td>
+<td>Several given names<br><code>robyn</code>, <code>matilda</code>, <code>tatiana</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td>Mixed vocabulary, including household and food terms<br><code>sesame</code>, <code>pantry</code>, <code>hubbard</code></td>
+<td>Two words with possible sports-team readings<br><code>spurs</code>, <code>pistons</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td>Investigation and covert activity<br><code>interrogation</code>, <code>undercover</code>, <code>surveillance</code></td>
+<td>Some biological or technical terms<br><code>coli</code>, <code>nutrients</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td>Mixed meanings, including a pair with the same stem<br><code>favor</code>, <code>favors</code>, <code>leash</code></td>
+<td>A cluster related to demolition and destruction<br><code>demolished</code>, <code>destruction</code>, <code>dynamite</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">21</td>
+<td>A polling-related pair among mixed tokens<br><code>poll</code>, <code>polling</code>, <code>neon</code></td>
+<td>Several fragments resembling surname endings<br><code>##kiewicz</code>, <code>##kowski</code>, <code>##rnik</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">22</td>
+<td>Mostly continuation pieces<br><code>##owa</code>, <code>##ogo</code>, <code>meditation</code></td>
+<td>A small wealth-related cluster<br><code>millionaire</code>, <code>gems</code>, <code>rich</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">23</td>
+<td>Mixed vocabulary with no clear theme<br><code>tricks</code>, <code>rhyme</code>, <code>##emy</code></td>
+<td>Two verbs for opposite phases of breathing<br><code>exhaled</code>, <code>inhaled</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">24</td>
+<td>Luxury and price vocabulary<br><code>lavish</code>, <code>deluxe</code>, <code>budget</code></td>
+<td>Mixed words, names, and continuation pieces<br><code>wiped</code>, <code>alba</code>, <code>##berry</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class='prose' id='section-21'><h2 id="encoder-layer">2. Encoder Layer</h2>
+<p>Here we briefly explain the encoder layer. In each block, attention mixes information across positions. A positionwise MLP then transforms each resulting token state. Both updates pass through a residual addition and LayerNorm. The block output becomes the next block’s input.</p>
+</div>
+<div class='prose' id='section-22'><p><img src="assets/block.slate.svg" alt="Figure 7. One BERT encoder block, including both residual paths." /></p>
+<p><strong>Figure 7. One BERT encoder block, including both residual paths.</strong> Each of the 12 blocks has its own parameters. The diagram uses token columns and computes the value mixture as $V A^\top$, with queries in rows of $A$. The code below uses token rows and computes the transposed form. Dropout is inactive for the reported measurements.</p>
+</div>
+<div class='prose' id='section-23'><details>
+<summary>Show code · BertLayer and its submodules</summary>
+<pre><code># Simplified forward methods for an encoder in eager attention mode.
+# BertSelfAttention.forward: split into heads, then merge their outputs.
+Q, K, V = (split_heads(proj(x)) for proj in (self.query, self.key, self.value))
+scores = Q @ K.transpose(-1, -2) / sqrt(head_dim)
+weights = self.dropout(softmax(scores, dim=-1))
+context = merge_heads(weights @ V)
+
+# BertAttention.forward delegates to BertSelfAttention and BertSelfOutput.
+context, weights = self.self(hidden_states)
+attention_output = self.output(context, hidden_states)
+
+# BertSelfOutput.forward(context, residual)
+return self.LayerNorm(self.dropout(self.dense(context)) + residual)
+
+# BertLayer.forward
+attention_output, _ = self.attention(hidden_states)
+intermediate = self.intermediate(attention_output)
+return self.output(intermediate, attention_output)
+
+# BertIntermediate.forward: 768 → 3072
+return self.intermediate_act_fn(self.dense(attention_output))
+
+# BertOutput.forward: 3072 → 768
+return self.LayerNorm(self.dropout(self.dense(intermediate)) + attention_output)</code></pre>
+<p>Simplified from the <a href="https://github.com/huggingface/transformers/blob/main/src/transformers/models/bert/modeling_bert.py">Hugging Face BERT implementation</a>. Dropout is inactive during evaluation.</p>
+</details>
+</div>
+<div class='prose' id='section-24'><h3 id="which-tokens-does-a-head-read">Which tokens does a head read?</h3>
+<p><strong>Figure 8. All heads in a masked sentence, one layer at a time.</strong> The heatmap displays $A^\top$, so each column shows the attention weights for one query and each row corresponds to a key. Bright horizontal bands show many queries attending to one key. Diagonals just off the main diagonal show attention to neighboring tokens.</p>
+</div>
+<section class='experiment' id='x26' aria-label='Interactive report figure'></section>
+<div class='prose' id='section-27'><p><strong>Figure 9. Incoming attention to each selected clue.</strong> For each sentence, we've chosen seemingly important tokens, and pictured how much attention they receive from other tokens. Each column shows how much attention its query assigns to the selected clue across layers.</p>
+</div>
+<section class='experiment' id='x28' aria-label='Interactive report figure'></section>
+<div class='prose' id='section-29'><h2 id="masked-language-modeling">3. Masked language modeling</h2>
+<p>We apply the pretrained MLM head at the masked position after each attention sublayer and each complete block.</p>
+</div>
+<div class='prose' id='section-30'><p><img src="assets/mlm.slate.svg" alt="Figure 10. Masked-token readout." /></p>
+</div>
+<div class='prose' id='section-31'><p>Figure 10. Masked-token readout. The pretrained MLM head produces vocabulary logits at each position. Apply softmax to read probabilities at the masked position.</p>
+</div>
+<div class='prose' id='section-32'><details>
+<summary>Show code · BertLMPredictionHead and BertPredictionHeadTransform</summary>
+<pre><code># BertPreTrainingHeads.forward uses self.predictions(sequence_output).
+# Inside BertPredictionHeadTransform.forward:
+hidden = self.dense(hidden_states)
+hidden = self.transform_act_fn(hidden)
+return self.LayerNorm(hidden)
+
+# Inside BertLMPredictionHead.forward:
+return self.decoder(self.transform(hidden_states))
+# Decoder weight is tied to the token embedding lookup; it has a vocabulary bias.</code></pre>
+<p>Simplified from the <a href="https://github.com/huggingface/transformers/blob/main/src/transformers/models/bert/modeling_bert.py">Hugging Face BERT implementation</a>. Dropout is inactive during evaluation.</p>
+</details>
+</div>
+<div class='prose' id='section-33'><p><strong>Table 9. MLM readout by depth. Figure 11. Candidate log odds after attention and after the MLP. Figure 12. Change across each complete block.</strong> For alternatives A and B, their log probability ratio equals their logit difference. Figure 11 uses red dots for the state after the first LayerNorm and blue circles for the state after the second.</p>
+</div>
+<section class='experiment' id='x34' aria-label='Interactive report figure'></section>
+<div class='prose' id='section-35'><p>For the key-and-cabinets prompt, compare the logits for <em>was</em> and <em>were</em>. The subject <em>key</em> is singular, while the noun closest to the mask is plural.</p>
+</div>
+<div class='prose' id='section-36'><h3 id="mlp-attention">Does the MLP counteract self-attention?</h3>
+</div>
+<div class='prose' id='section-37'><p>Let $L_s=\log P_s(A)-\log P_s(B)$ be the MLM log-probability gap at the masked position. In block $t$, the input, post-attention state, and block output have depths $t-1$, $t-\tfrac12$, and $t$, respectively. The two changes are</p>
+<p>$$A_t=L_{t-\frac12}-L_{t-1},\qquad M_t=L_t-L_{t-\frac12}.$$</p>
+<p>The scatter plots $(A_t,M_t)$ for each layer of the selected sentence or category. The sign of $M_t/A_t$ determines the color. A negative ratio means the MLP opposes the attention change.</p>
+<p><strong>Figure 13. Attention change (horizontal) versus MLP change (vertical). Table 10. Aggregate opposition rates, through-origin slopes and sample correlations.</strong> Each point represents one prompt and one block. The line $y=-x$ marks exact cancellation of the attention-induced change in candidate log odds.</p>
+</div>
+<section class='experiment' id='x38' aria-label='Interactive report figure'></section>
+<section class='experiment' id='x39' aria-label='Interactive report figure'></section>
+<div class='prose' id='section-40'><p>The Overall row pools the 21 prompts across all 12 blocks. Its opposition rate measures how often attention and the MLP move the candidate log-probability gap in opposite directions among comparisons where both changes are nonzero.</p>
+</div>
+<div class='prose' id='section-41'><h2 id="nsp-head">4. NSP head</h2>
+<p>NSP training pairs an actual next segment or a randomly sampled segment with the first. Both segments pass through the same bidirectional encoder. The NSP classifier reads the pooled final <code>[CLS]</code> state.</p>
+</div>
+<div class='prose' id='section-42'><p><img src="assets/nsp.slate.svg" alt="Figure 14. Next-sentence readout." /></p>
+<p><strong>Figure 14. Next-sentence readout.</strong> Column 0 in the diagram is the final state at the input position occupied by [CLS]. In the batched implementation, the corresponding slice is <code>hidden_states[:, 0, :]</code>.</p>
+</div>
+<div class='prose' id='section-43'><details>
+<summary>Show code · BertPooler and BertPreTrainingHeads</summary>
+<pre><code># BertPooler.forward
+first_token = hidden_states[:, 0]
+pooled_output = self.activation(self.dense(first_token))  # tanh
+
+# BertPreTrainingHeads.forward
+prediction_scores = self.predictions(sequence_output)
+seq_relationship_score = self.seq_relationship(pooled_output)  # Linear(768, 2)
+return prediction_scores, seq_relationship_score</code></pre>
+<p>Simplified from the <a href="https://github.com/huggingface/transformers/blob/main/src/transformers/models/bert/modeling_bert.py">Hugging Face BERT implementation</a>. Dropout is inactive during evaluation.</p>
+</details>
+</div>
+<div class='prose' id='section-44'><p><strong>Figure 15. All attention heads for a sentence pair.</strong> Choose a pair and its related or unrelated continuation. The layer slider shows all 12 heads, with queries in columns and keys in rows.</p>
+</div>
+<section class='experiment' id='x45' aria-label='Interactive report figure'></section>
+<div class='prose' id='section-46'><h3 id="nsp-preference">Where does BERT’s preference for a continuation emerge?</h3><p><strong>Figure 16. NSP logit gap by depth (A32, fourth panel).</strong> Applying the final NSP head to the <code>[CLS]</code> state at each depth shows when its preference changes. Positive values favor <em>IsNext</em>. Select a pair to compare related and unrelated continuations of the same A.</p>
+</div>
+<section class='experiment' id='x47' aria-label='Interactive report figure'></section>
+<div class='prose' id='section-48'><p>In the Umbrella pair, the unrelated gap changes from <strong>+2.08 at layer 9 to −4.14 at layer 10</strong>. By layer 12 the gaps are <strong>+11.50</strong> and <strong>−11.07</strong>. Overall, later layers have strong influence over the final logit.</p>
+<p><strong>Figure 17. Absolute difference in <code>[CLS]</code> attention by layer.</strong> Absolute differences between continuations are summed across sentence-A tokens and averaged across heads.</p>
+</div>
+<section class='experiment' id='x49' aria-label='Interactive report figure'></section>
+<div class='prose' id='section-50'><p>To see which heads and tokens account for this difference, we compare each head's <code>[CLS]</code> attention to the same sentence-A tokens in both inputs.</p>
+</div>
+<div class='prose' id='section-51'><p><strong>Figure 18. Per-head attention to individual shared keys (A25). Table 11. Corresponding numerical weights.</strong> The Difference view shows related minus unrelated on a scale fixed across layers for each pair.</p>
+</div>
+<section class='experiment' id='x52' aria-label='Interactive report figure'></section>
+<div class='prose' id='section-53'><p>For Umbrella, the mean absolute-difference sum rises from <strong>0.217 to 0.576</strong> between layers 11 and 12. At layer 12, head 6 assigns about <strong>0.75 more attention weight</strong> to <em>umbrella</em> with the related continuation. This identifies a specific change in how the final <code>[CLS]</code> state is assembled.</p>
+</div></main></body></html>
